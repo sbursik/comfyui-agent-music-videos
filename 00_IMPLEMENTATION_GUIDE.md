@@ -4,6 +4,62 @@
 
 This document provides a comprehensive implementation guide for designing, building, and deploying an advanced AI agent system that orchestrates ComfyUI to automate the creation of music videos. The guide covers system architecture, technology recommendations, hardware management, and a detailed step-by-step pipeline from initial concept to final video output.
 
+
+---
+
+## ⭐ Alternative: Hybrid Architecture (Recommended for Most Users)
+
+**Before diving into the fully local implementation detailed in this guide, consider the hybrid architecture approach.**
+
+This implementation guide focuses on a **fully local system** where both the LLM and ComfyUI run on your hardware. However, for many users, a **hybrid architecture** offers a simpler and more cost-effective alternative:
+
+### Hybrid Architecture Overview
+
+The hybrid approach uses:
+- **Cloud-based LLM** (GPT-4, Claude, Gemini) for reasoning, planning, and prompt generation
+- **Local ComfyUI** for all video generation (keeping your creative output private)
+
+### Key Benefits
+
+1. **Simpler Setup**: No need to manage local LLM infrastructure, quantization, or model selection
+2. **Dedicated GPU Power**: Both GPUs can focus entirely on ComfyUI for faster, higher-quality generation
+3. **Cost-Effective**: API costs of $5-20 per video are manageable compared to the complexity of running 70B+ models
+4. **State-of-the-Art Reasoning**: Access to the most advanced LLMs without hardware constraints
+5. **Easier Maintenance**: No LLM updates, VRAM management, or tensor parallelism configuration
+
+### When to Choose Hybrid vs. Fully Local
+
+**Choose Hybrid Architecture if:**
+- You want the simplest setup and fastest time-to-first-video
+- You're comfortable with $5-20 API costs per video
+- You want access to the best reasoning models (GPT-4, Claude 3.5)
+- You prefer to dedicate all GPU resources to ComfyUI
+- You don't need 100% air-gapped operation
+
+**Choose Fully Local Architecture if:**
+- You require complete privacy (no data leaves your machine)
+- You plan to generate hundreds of videos (amortizing hardware costs)
+- You want zero ongoing operational costs
+- You enjoy managing complex AI infrastructure
+- You have the technical expertise for LLM deployment
+
+### Hybrid Architecture Documentation
+
+For complete details on implementing the hybrid architecture, including:
+- Detailed architecture diagrams and communication patterns
+- Cloud LLM provider comparison (OpenAI, Anthropic, Google)
+- Webhook and Cloudflare Tunnel setup
+- Implementation code examples
+- Cost analysis and optimization
+
+**See the dedicated research document**: [05_hybrid_architecture_cloud_llm.md](05_hybrid_architecture_cloud_llm.md)
+
+### Continuing with Fully Local Implementation
+
+The remainder of this guide focuses on the fully local architecture. If you've decided this is the right approach for your needs, continue reading below.
+
+---
+
 ## 1. System Architecture
 
 The proposed system is a modular, multi-component architecture designed for robust and scalable music video generation. It decouples the user interface, intelligent orchestration, and generative processing into distinct services that communicate via APIs. This design ensures flexibility, allowing individual components to be updated or scaled independently.
