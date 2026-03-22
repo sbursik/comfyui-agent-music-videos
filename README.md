@@ -16,7 +16,50 @@ This project aims to create an intelligent agent system that can:
 
 The implementation is designed specifically for a high-performance setup with **2x NVIDIA RTX 3090 GPUs (24GB VRAM each)** and **128GB system RAM** running **Ubuntu Linux**.
 
+
 ---
+
+## ⭐ **NEW: Hybrid Architecture Option (Recommended)**
+
+**A simpler, more cost-effective alternative to the fully local setup!**
+
+While this repository originally focused on a fully local architecture, we now recommend considering a **hybrid approach** that combines the best of both worlds:
+
+### Why Hybrid Architecture?
+
+The hybrid architecture uses a **cloud-based LLM** (like GPT-4, Claude, or Gemini) for reasoning and planning, while keeping **ComfyUI local** for video generation. This offers several compelling advantages:
+
+- **🎯 Simpler Setup**: No need to manage local LLM infrastructure or split GPU resources
+- **💰 Cost-Effective**: Cloud LLM API costs are manageable ($5-20/video) compared to the complexity of running 70B+ models locally
+- **🚀 Better Performance**: Both GPUs can be dedicated entirely to ComfyUI for faster, higher-quality generation
+- **🔒 Privacy Where It Matters**: Your generated videos stay local; only text prompts go to the cloud
+- **⚡ Easier Maintenance**: No LLM model updates, quantization, or VRAM management needed
+- **🎨 Superior Reasoning**: Access to the most advanced reasoning models without hardware constraints
+
+### Quick Comparison
+
+| Aspect | Fully Local | Hybrid (Cloud LLM + Local ComfyUI) |
+|--------|-------------|-------------------------------------|
+| **Setup Complexity** | High (LLM + ComfyUI) | Low (ComfyUI only) |
+| **GPU Requirements** | 2x RTX 3090 (split) | 1-2x RTX 3090 (dedicated to ComfyUI) |
+| **LLM Quality** | Limited by VRAM | State-of-the-art cloud models |
+| **Cost per Video** | $0 (after hardware) | $5-20 in API costs |
+| **Privacy** | 100% local | Prompts in cloud, videos local |
+| **Maintenance** | Complex | Simple |
+
+### Getting Started with Hybrid Architecture
+
+📖 **Read the detailed research**: [05_hybrid_architecture_cloud_llm.md](05_hybrid_architecture_cloud_llm.md)
+
+The hybrid architecture document covers:
+- Detailed architecture and benefits analysis
+- Cloud LLM options (OpenAI, Anthropic, Google, etc.)
+- Communication patterns (webhooks, Cloudflare Tunnel)
+- Implementation guide with code examples
+- Cost analysis and optimization strategies
+
+**For most users, especially those new to this project, the hybrid architecture is the recommended starting point.**
+
 
 ## 📊 Research Quality
 
@@ -37,6 +80,7 @@ This repository includes five comprehensive research documents covering all aspe
 - **[00_IMPLEMENTATION_GUIDE.md](00_IMPLEMENTATION_GUIDE.md)** - Main implementation guide with step-by-step instructions, architecture overview, and complete system design. Start here!
 
 ### Technical Deep Dives
+- **[05_hybrid_architecture_cloud_llm.md](05_hybrid_architecture_cloud_llm.md)** - ⭐ **NEW**: Hybrid architecture using cloud LLM + local ComfyUI - recommended for simpler setup and better cost-effectiveness
 - **[01_comfyui_api_control.md](01_comfyui_api_control.md)** - Complete guide to ComfyUI API integration, workflow automation, and programmatic control
 - **[02_local_llm_options.md](02_local_llm_options.md)** - Analysis of local LLM options optimized for dual 3090 setup, including Llama 3, Qwen, and DeepSeek models
 - **[03_agent_frameworks.md](03_agent_frameworks.md)** - Comparison of agent frameworks (LangGraph, CrewAI, AutoGen) with implementation recommendations
@@ -49,6 +93,7 @@ All documents are also available as PDFs for easy offline reading and sharing:
 - `02_local_llm_options.pdf`
 - `03_agent_frameworks.pdf`
 - `04_music_video_techniques.pdf`
+- `05_hybrid_architecture_cloud_llm.pdf`
 
 ---
 
@@ -76,7 +121,9 @@ All documents are also available as PDFs for easy offline reading and sharing:
 
 ## 🏗️ System Architecture
 
-The system consists of several key components:
+**Note**: This architecture diagram shows the fully local setup. For the simpler hybrid architecture (cloud LLM + local ComfyUI), see [05_hybrid_architecture_cloud_llm.md](05_hybrid_architecture_cloud_llm.md).
+
+The fully local system consists of several key components:
 
 ```
 ┌─────────────────────────────────────────────────────────┐
